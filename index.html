@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmirHossein Alipour — Unity 2D Developer</title>
+  <meta name="description" content="Portfolio of AmirHossein Alipour, Computer Engineering student at Shahid Beheshti University, Teaching Assistant, and Unity 2D gameplay developer.">
+  <meta name="theme-color" content="#121B22">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121B22'/%3E%3Cpath d='M9 22L16 9l7 13h-4.2l-2.8-5.4L13.2 22H9z' fill='%23E8A838'/%3E%3Crect x='14' y='21' width='4' height='4' fill='%2356B4D3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="AmirHossein Alipour">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="5" fill="#1A262F" stroke="#293B47" stroke-width="2"></rect>
+          <path d="M8.5 23L16 8.5L23.5 23H19.4L16 16.3L12.6 23H8.5Z" fill="#E8A838"></path>
+          <rect x="14" y="21" width="4" height="4" fill="#56B4D3"></rect>
+        </svg>
+        <span class="brand-name" data-i18n="brandName">AmirHossein Alipour</span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <a href="#games" data-i18n="nav.games">Games</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#resume" data-i18n="nav.resume">Resume</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="heroName">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy hero-enter">
+          <p class="hero-role" data-i18n="hero.role">Unity 2D developer and computer engineering student</p>
+          <h1 class="hero-name" id="heroName" data-i18n="hero.name">AmirHossein Alipour</h1>
+          <p class="hero-pitch" data-i18n="hero.pitch">
+            I build responsive 2D gameplay systems in Unity and C#, from enemy possession and boss encounters to rapid game-jam and event builds. I also teach core programming and data structures at Shahid Beheshti University.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#games" data-i18n="hero.ctaPrimary">Explore games</a>
+            <a class="btn btn-secondary" id="heroResumeBtn" href="Resume.pdf" download>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <path d="M7 10l5 5 5-5"></path>
+                <path d="M5 21h14"></path>
+              </svg>
+              <span data-i18n="hero.ctaSecondary">Download resume PDF</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span data-i18n="hero.location">Tehran, Iran</span>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <span data-i18n="hero.availability">Open to Unity developer roles and team collaborations</span>
+          </div>
+        </div>
+
+        <figure class="hero-stage hero-enter hero-enter-delayed">
+          <div class="stage-chrome">
+            <span class="stage-title" data-i18n="hero.canvasTitle">Playable feel sketch</span>
+            <div class="stage-controls">
+              <button type="button" class="stage-btn" id="canvasPauseBtn" data-i18n="hero.canvasPause">Pause</button>
+              <button type="button" class="stage-btn" id="canvasResetBtn" data-i18n="hero.canvasReset">Reset</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <canvas
+              id="heroCanvas"
+              width="520"
+              height="330"
+              tabindex="0"
+              role="img"
+              aria-label="Interactive 2D platformer sketch demonstrating coyote time, jump buffering, and variable jump height"
+            ></canvas>
+          </div>
+          <figcaption class="stage-caption" data-i18n="hero.canvasCaption">
+            Move with A/D or arrows, jump with Space or W. Tap on touch devices.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section games-section" id="games" aria-labelledby="gamesHeading">
+      <div class="container">
+        <div class="section-head games-head">
+          <div>
+            <h2 class="section-title" id="gamesHeading" data-i18n="games.heading">Selected games and case studies</h2>
+            <p class="section-intro" data-i18n="games.intro">
+              Shipped prototypes, game-jam entries, and university projects. Select any title to inspect my role, core mechanics, technical challenges, and available builds.
+            </p>
+          </div>
+          <div class="filter-bar" id="filterBar" role="group" aria-label="Filter projects"></div>
+        </div>
+
+        <div class="active-skill-banner" id="activeSkillBanner" hidden>
+          <span id="activeSkillText"></span>
+          <button type="button" class="text-btn" id="clearSkillBtn" data-i18n="games.clearSkillFilter">Clear filter</button>
+        </div>
+
+        <div class="games-shelf" id="gamesShelf"></div>
+        <p class="empty-state" id="gamesEmpty" hidden data-i18n="games.emptyFilter">No projects match this filter yet.</p>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="aboutHeading">
+      <div class="container about-layout">
+        <div class="about-narrative">
+          <h2 class="section-title" id="aboutHeading" data-i18n="about.heading">About</h2>
+          <div id="aboutParagraphs"></div>
+        </div>
+        <dl class="about-facts" id="aboutFacts"></dl>
+      </div>
+    </section>
+
+    <section class="section experience-section" id="experience" aria-labelledby="experienceHeading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="experienceHeading" data-i18n="experience.heading">Experience and education</h2>
+          <p class="section-intro" data-i18n="experience.intro">
+            Academic standing and over a year of hands-on mentoring in foundational CS courses.
+          </p>
+        </div>
+
+        <div class="experience-columns">
+          <div>
+            <h3 class="sub-heading" data-i18n="experience.teachingHeading">Teaching assistantships</h3>
+            <ol class="timeline" id="teachingList"></ol>
+          </div>
+          <div>
+            <h3 class="sub-heading" data-i18n="experience.educationHeading">Education</h3>
+            <ol class="timeline" id="educationList"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="skills" aria-labelledby="skillsHeading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="skillsHeading" data-i18n="skills.heading">Skills tied to shipped work</h2>
+          <p class="section-intro" data-i18n="skills.intro">
+            No arbitrary percentage bars. Select any skill to highlight the projects or teaching roles where I actually used it.
+          </p>
+        </div>
+
+        <div class="skills-matrix" id="skillsMatrix"></div>
+      </div>
+    </section>
+
+    <section class="section resume-section" id="resume" aria-labelledby="resumeHeading">
+      <div class="container resume-strip">
+        <div class="resume-copy">
+          <h2 class="section-title" id="resumeHeading" data-i18n="resume.heading">Resume (PDF)</h2>
+          <p class="resume-desc" data-i18n="resume.description">
+            A single-page, ATS-friendly CV aligned with every role, GPA, course, and project on this site.
+          </p>
+        </div>
+        <div class="resume-actions">
+          <a class="btn btn-secondary" href="Resume.pdf" target="_blank" rel="noopener noreferrer" data-i18n="resume.view">Open PDF</a>
+          <a class="btn btn-primary" href="Resume.pdf" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <path d="M7 10l5 5 5-5"></path>
+              <path d="M5 21h14"></path>
+            </svg>
+            <span data-i18n="resume.download">Download Resume.pdf</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contactHeading">
+      <div class="container contact-layout">
+        <div class="contact-direct">
+          <h2 class="section-title" id="contactHeading" data-i18n="contact.heading">Get in touch</h2>
+          <p class="section-intro" data-i18n="contact.intro">
+            Looking for a Unity 2D gameplay developer, a teammate for a jam, or want to talk about one of these projects? Reach out directly or send a message below.
+          </p>
+
+          <h3 class="sub-heading contact-sub" data-i18n="contact.directHeading">Direct channels</h3>
+          <ul class="contact-list" id="contactList"></ul>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <h3 class="sub-heading" data-i18n="contact.formHeading">Send a message</h3>
+
+          <div class="hp-field" aria-hidden="true">
+            <label for="websiteField">Website</label>
+            <input type="text" id="websiteField" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-row">
+            <label for="contactName" data-i18n="contact.nameLabel">Name</label>
+            <input type="text" id="contactName" name="name" required autocomplete="name" placeholder="Your name">
+          </div>
+
+          <div class="form-row">
+            <label for="contactEmail" data-i18n="contact.emailLabel">Email</label>
+            <input type="email" id="contactEmail" name="email" dir="ltr" required autocomplete="email" placeholder="you@example.com">
+          </div>
+
+          <div class="form-row">
+            <label for="contactMessage" data-i18n="contact.messageLabel">Message</label>
+            <textarea id="contactMessage" name="message" rows="4" required placeholder="Tell me about the role, project, or question."></textarea>
+          </div>
+
+          <div class="form-row form-check-row">
+            <label for="contactCheck" id="contactCheckLabel">Quick check: 3 + 4 = ?</label>
+            <input type="number" id="contactCheck" name="check" dir="ltr" inputmode="numeric" required placeholder="Answer">
+          </div>
+
+          <button class="btn btn-primary submit-btn" id="contactSubmit" type="submit" data-i18n="contact.submit">
+            Send message
+          </button>
+
+          <p class="form-note" id="contactNote" data-i18n="contact.submitMailtoNote">
+            Messages open your default email client pre-addressed to me (ready to connect to Formspree anytime).
+          </p>
+          <p class="form-status" id="contactStatus" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-name" data-i18n="footer.credit">AmirHossein Alipour</span>
+        <span class="footer-note" id="footerNote">Static portfolio built for GitHub Pages.</span>
+      </div>
+      <a class="footer-top" href="#top" data-i18n="footer.backToTop">Back to top</a>
+    </div>
+  </footer>
+
+  <!-- Case Study & WebGL Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel" role="document">
+      <div class="modal-bar">
+        <span class="modal-studio" id="modalStudio"></span>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/site-data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/hero-platformer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

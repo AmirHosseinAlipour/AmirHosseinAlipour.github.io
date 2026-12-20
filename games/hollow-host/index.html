@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Hollow Host</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <style>
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+
+      #unity-fullscreen-container {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+        overflow: hidden;
+      }
+
+      #unity-fullscreen-container:fullscreen,
+      #unity-fullscreen-container:-webkit-full-screen {
+        width: 100% !important;
+        height: 100% !important;
+        background: #000;
+      }
+
+      #unity-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: #231F20;
+        outline: none;
+      }
+
+      #unity-loading-container {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at center, #14090c 0%, #050507 65%, #000 100%);
+        z-index: 20;
+        transition: opacity 0.35s ease;
+      }
+
+      #unity-loading-container.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      #unity-loading-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        width: min(380px, 78vw);
+      }
+
+      #unity-game-title {
+        color: #f0e8dc;
+        font-size: clamp(22px, 3.2vw, 34px);
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-align: center;
+        text-shadow: 0 0 18px rgba(190, 35, 45, 0.55);
+      }
+
+      #unity-progress-bar-empty {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(195, 45, 55, 0.45);
+        overflow: hidden;
+        box-shadow: 0 0 14px rgba(0, 0, 0, 0.8);
+      }
+
+      #unity-progress-bar-full {
+        width: 0%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #7d111a 0%, #d62839 60%, #ff6b6b 100%);
+        box-shadow: 0 0 12px rgba(214, 40, 57, 0.85);
+        transition: width 0.12s linear;
+      }
+
+      #unity-progress-percent {
+        color: rgba(240, 232, 220, 0.72);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+      }
+
+      #unity-fullscreen-button {
+        position: absolute;
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(12px, env(safe-area-inset-bottom));
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 8px;
+        background: rgba(10, 10, 14, 0.55);
+        color: #f0e8dc;
+        cursor: pointer;
+        opacity: 0.3;
+        transition: opacity 0.2s ease, background 0.2s ease, transform 0.15s ease;
+        z-index: 15;
+        padding: 0;
+      }
+
+      #unity-fullscreen-button:hover,
+      #unity-fullscreen-button:focus-visible {
+        opacity: 0.95;
+        background: rgba(125, 17, 26, 0.82);
+        border-color: rgba(255, 120, 120, 0.7);
+        transform: scale(1.06);
+        outline: none;
+      }
+
+      #unity-fullscreen-button svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+      }
+
+      #diagnostics-icon {
+        position: fixed;
+        left: 12px;
+        bottom: 12px;
+        z-index: 15;
+        cursor: pointer;
+      }
+
+      #unity-warning {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        max-width: min(640px, 90vw);
+        z-index: 30;
+        display: none;
+        border-radius: 6px;
+        overflow: hidden;
+        font-size: 14px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+      }
+
+      #unity-dev-toolbar {
+        position: fixed;
+        left: 12px;
+        top: 12px;
+        z-index: 25;
+        display: flex;
+        gap: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="unity-fullscreen-container">
+      <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
+
+      <div id="unity-loading-container">
+        <div id="unity-loading-bar">
+          <div id="unity-game-title">Hollow Host</div>
+          <div id="unity-progress-bar-empty">
+            <div id="unity-progress-bar-full"></div>
+          </div>
+          <div id="unity-progress-percent">0%</div>
+        </div>
+      </div>
+
+      <button id="unity-fullscreen-button" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+        <svg id="fs-enter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+        <svg id="fs-exit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+        </svg>
+      </button>
+
+      <div id="unity-warning"></div>
+    </div>
+
+    <script>
+      const TARGET_ASPECT = 1280 > 0 && 720 > 0
+        ? (1280 / 720)
+        : (16 / 9);
+
+      let canvas = document.querySelector("#unity-canvas");
+      let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
+      const fullscreenButton = document.querySelector("#unity-fullscreen-button");
+      const fsEnterIcon = document.querySelector("#fs-enter-icon");
+      const fsExitIcon = document.querySelector("#fs-exit-icon");
+
+      function isFullscreenActive() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      }
+
+      function updateFullscreenButton() {
+        const active = isFullscreenActive();
+        fsEnterIcon.style.display = active ? "none" : "block";
+        fsExitIcon.style.display = active ? "block" : "none";
+        fullscreenButton.title = active ? "Exit Fullscreen" : "Enter Fullscreen";
+      }
+
+      // Keeps exact 16:9 aspect ratio fitted cleanly inside any window, iframe, or fullscreen monitor.
+      function resizeCanvas() {
+        if (!fullscreenContainer || !canvas) return;
+        const vw = fullscreenContainer.clientWidth || window.innerWidth || document.documentElement.clientWidth;
+        const vh = fullscreenContainer.clientHeight || window.innerHeight || document.documentElement.clientHeight;
+        if (vw <= 0 || vh <= 0) return;
+
+        let w = vw;
+        let h = vw / TARGET_ASPECT;
+        if (h > vh) {
+          h = vh;
+          w = vh * TARGET_ASPECT;
+        }
+        canvas.style.width = Math.floor(w) + "px";
+        canvas.style.height = Math.floor(h) + "px";
+      }
+
+      function scheduleResize() {
+        resizeCanvas();
+        requestAnimationFrame(resizeCanvas);
+        setTimeout(resizeCanvas, 120);
+        setTimeout(resizeCanvas, 320);
+      }
+
+      function requestGameFullscreen() {
+        if (isFullscreenActive() || !fullscreenContainer) return;
+        const req = fullscreenContainer.requestFullscreen
+          || fullscreenContainer.webkitRequestFullscreen
+          || fullscreenContainer.msRequestFullscreen;
+        if (req) {
+          try {
+            const p = req.call(fullscreenContainer);
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } catch (_) {}
+        }
+      }
+
+      function exitGameFullscreen() {
+        const exit = document.exitFullscreen
+          || document.webkitExitFullscreen
+          || document.msExitFullscreen;
+        if (exit) {
+          try {
+            const p = exit.call(document);
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } catch (_) {}
+        }
+      }
+
+      function toggleFullscreen() {
+        if (isFullscreenActive()) {
+          exitGameFullscreen();
+        } else {
+          requestGameFullscreen();
+        }
+        if (canvas) canvas.focus();
+      }
+
+      fullscreenButton.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleFullscreen();
+      });
+
+      window.addEventListener("resize", scheduleResize);
+      window.addEventListener("orientationchange", scheduleResize);
+      document.addEventListener("fullscreenchange", () => { updateFullscreenButton(); scheduleResize(); });
+      document.addEventListener("webkitfullscreenchange", () => { updateFullscreenButton(); scheduleResize(); });
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(resizeCanvas).observe(fullscreenContainer);
+      }
+
+      // Prevent arrow keys and Space from scrolling host webpages/iframes while playing.
+      window.addEventListener("keydown", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.code === "Space" || e.code === "ArrowUp" || e.code === "ArrowDown" || e.code === "ArrowLeft" || e.code === "ArrowRight") {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Automatically enter fullscreen on the player's first click on the game canvas (browsers block auto-fullscreen before a user gesture).
+      // Uses the bubble 'click' event so Unity UI buttons (e.g. Play) finish handling pointerdown/pointerup at accurate coordinates first.
+      let autoFullscreenAttempted = false;
+      canvas.addEventListener("click", () => {
+        canvas.focus();
+        if (!autoFullscreenAttempted) {
+          autoFullscreenAttempted = true;
+          requestGameFullscreen();
+        }
+      });
+
+      // Hide the manual fullscreen button on browsers that do not support Fullscreen API (e.g. iOS Safari).
+      if (!(fullscreenContainer.requestFullscreen || fullscreenContainer.webkitRequestFullscreen || fullscreenContainer.msRequestFullscreen)) {
+        fullscreenButton.style.display = "none";
+      }
+
+      resizeCanvas();
+      updateFullscreenButton();
+
+      function unityShowBanner(msg, type) {
+        const warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? "block" : "none";
+        }
+        const div = document.createElement("div");
+        div.innerHTML = msg;
+        div.style.padding = "10px 14px";
+        if (type === "error") {
+          div.style.background = "#b91c1c";
+          div.style.color = "#fff";
+        } else {
+          div.style.background = type === "warning" ? "#ca8a04" : "#1f2937";
+          div.style.color = "#fff";
+          setTimeout(() => {
+            if (div.parentNode === warningBanner) warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        warningBanner.appendChild(div);
+        updateBannerVisibility();
+      }
+
+      const buildUrl = "Build";
+      const loaderUrl = buildUrl + "/WebGL1.loader.js";
+      const config = {
+        arguments: [],
+        dataUrl: buildUrl + "/WebGL1.data.unityweb",
+        frameworkUrl: buildUrl + "/WebGL1.framework.js.unityweb",
+        codeUrl: buildUrl + "/WebGL1.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        fullscreenElementID: "unity-fullscreen-container",
+        matchWebGLToCanvasSize: true,
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        autoSyncPersistentDataPath: true,
+        companyName: "EMVP Studio",
+        productName: "Hollow Host",
+        productVersion: "1.0",
+        showBanner: unityShowBanner,
+      };
+
+
+      const script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        const loadingContainer = document.querySelector("#unity-loading-container");
+        const progressBarFull = document.querySelector("#unity-progress-bar-full");
+        const progressPercent = document.querySelector("#unity-progress-percent");
+
+        createUnityInstance(canvas, config, (progress) => {
+          const pct = Math.min(100, Math.round(progress * 100));
+          progressBarFull.style.width = pct + "%";
+          progressPercent.textContent = pct + "%";
+          if (progress >= 1) {
+            loadingContainer.classList.add("hidden");
+            setTimeout(() => { loadingContainer.style.display = "none"; }, 380);
+          }
+        }).then((unityInstance) => {
+          scheduleResize();
+          if (canvas) canvas.focus();
+
+        }).catch((message) => {
+          unityShowBanner(String(message), "error");
+        });
+      };
+
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
