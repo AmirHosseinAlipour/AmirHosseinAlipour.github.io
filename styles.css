@@ -474,43 +474,6 @@ textarea {
 }
 
 /* Games / Projects Section */
-.games-head {
-  flex-direction: row;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.filter-btn {
-  background: transparent;
-  color: var(--ink-muted);
-  border: 1px solid var(--line-grid);
-  border-radius: var(--radius-md);
-  padding: 0.42rem 0.9rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.filter-btn:hover {
-  color: var(--ink-primary);
-  border-color: var(--line-strong);
-}
-
-.filter-btn[aria-pressed="true"] {
-  background: var(--accent-keyframe);
-  color: #121B22;
-  border-color: var(--accent-keyframe);
-}
-
 .active-skill-banner {
   display: flex;
   align-items: center;

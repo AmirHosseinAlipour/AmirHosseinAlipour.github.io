@@ -65,13 +65,6 @@ window.SITE_DATA = {
       heading: "Selected games and case studies",
       intro:
         "Shipped prototypes, game-jam entries, and university projects. Select any title to inspect my role, core mechanics, technical challenges, and available builds.",
-      filterLabel: "Filter projects",
-      filters: {
-        all: "All",
-        unity: "Unity",
-        jam: "Game jam",
-        academic: "Coursework"
-      },
       featuredBadge: "Featured build",
       activeSkillPrefix: "Showing projects using",
       clearSkillFilter: "Clear filter",
@@ -178,7 +171,6 @@ window.SITE_DATA = {
     {
       id: "hollow-host",
       featured: true,
-      categories: ["unity", "jam"],
       year: "2026",
       platform: "Windows (Unity 2D)",
       studio: "EMVP Studio",
@@ -214,7 +206,6 @@ window.SITE_DATA = {
     {
       id: "welcome-to-sbu",
       featured: false,
-      categories: ["unity"],
       year: "",
       platform: "2D Pixel Art (Unity)",
       studio: "SBU Welcome Event",
@@ -244,7 +235,6 @@ window.SITE_DATA = {
     {
       id: "land-of-khavaran",
       featured: false,
-      categories: ["jam"],
       year: "",
       platform: "Game Jam Prototype",
       studio: "SBU Game Jam",
@@ -273,7 +263,6 @@ window.SITE_DATA = {
     {
       id: "project-eclipse",
       featured: false,
-      categories: ["academic"],
       year: "",
       platform: "2D Co-op Platformer",
       studio: "AP Course Project",

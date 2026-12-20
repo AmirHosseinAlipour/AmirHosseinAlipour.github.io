@@ -20,7 +20,6 @@
   };
 
   let state = {
-    filter: "all",
     activeSkill: null,
     openProjectId: null,
     lastFocused: null,
@@ -31,7 +30,6 @@
   const els = {
     menuToggle: document.getElementById("menuToggle"),
     siteNav: document.getElementById("siteNav"),
-    filterBar: document.getElementById("filterBar"),
     gamesShelf: document.getElementById("gamesShelf"),
     gamesEmpty: document.getElementById("gamesEmpty"),
     activeSkillBanner: document.getElementById("activeSkillBanner"),
@@ -147,7 +145,6 @@
       if (typeof value === "string") node.textContent = value;
     });
 
-    els.filterBar.setAttribute("aria-label", COPY.games.filterLabel);
     els.modalCloseBtn.setAttribute("aria-label", COPY.games.modal.close);
 
     els.contactName.placeholder = COPY.contact.namePlaceholder;
@@ -172,25 +169,11 @@
     updateCheckQuestionLabel();
   }
 
-  function renderFilters() {
-    const labels = COPY.games.filters;
-    const keys = ["all", "unity", "jam", "academic"];
-    els.filterBar.innerHTML = keys
-      .map(
-        (key) => `
-        <button type="button" class="filter-btn" data-filter="${key}" aria-pressed="${state.filter === key && !state.activeSkill}">
-          ${escapeHtml(labels[key])}
-        </button>`
-      )
-      .join("");
-  }
-
   function getFilteredProjects() {
     if (state.activeSkill) {
       return DATA.projects.filter((p) => state.activeSkill.projects.includes(p.id));
     }
-    if (state.filter === "all") return DATA.projects;
-    return DATA.projects.filter((p) => p.categories.includes(state.filter));
+    return DATA.projects;
   }
 
   function renderProjects() {
@@ -211,7 +194,7 @@
     }
     els.gamesEmpty.hidden = true;
 
-    const isDefaultAll = state.filter === "all" && !state.activeSkill;
+    const isDefaultAll = !state.activeSkill;
 
     els.gamesShelf.innerHTML = list
       .map((project, index) => {
@@ -562,7 +545,6 @@
 
   function renderAll() {
     applyStaticCopy();
-    renderFilters();
     renderProjects();
     renderAbout();
     renderExperience();
@@ -583,19 +565,8 @@
     }
   });
 
-  els.filterBar.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-filter]");
-    if (!btn) return;
-    state.filter = btn.getAttribute("data-filter");
-    state.activeSkill = null;
-    renderFilters();
-    renderProjects();
-    renderSkills();
-  });
-
   els.clearSkillBtn.addEventListener("click", () => {
     state.activeSkill = null;
-    renderFilters();
     renderProjects();
     renderSkills();
   });
@@ -614,9 +585,7 @@
           state.activeSkill = null;
         } else {
           state.activeSkill = matched;
-          state.filter = "all";
         }
-        renderFilters();
         renderProjects();
         renderSkills();
         if (state.activeSkill) {
