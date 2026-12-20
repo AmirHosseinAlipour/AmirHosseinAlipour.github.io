@@ -1,0 +1,8 @@
+# Local OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+
+# Design reference skills folder (not part of the live site)
+skills/
