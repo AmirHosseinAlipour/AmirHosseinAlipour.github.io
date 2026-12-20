@@ -49,7 +49,7 @@ window.SITE_DATA = {
       role: "Unity 2D developer and computer engineering student",
       name: "AmirHossein Alipour",
       pitch:
-        "I build responsive 2D gameplay systems in Unity and C#, from enemy possession and boss encounters to rapid game-jam and event builds. I also teach core programming and data structures at Shahid Beheshti University.",
+        "I have been working in game development for the past two years, focusing on Unity and C#. Passionate about creating games and exploring new ideas, I also teach core programming and data structures at Shahid Beheshti University as a Teaching Assistant.",
       ctaPrimary: "Explore games",
       ctaSecondary: "Download resume PDF",
       location: "Tehran, Iran",
@@ -98,8 +98,8 @@ window.SITE_DATA = {
     about: {
       heading: "About",
       paragraphs: [
-        "I study Computer Engineering at Shahid Beheshti University (transferred from Ferdowsi University of Mashhad, holding a 19.00/20.00 GPA across both institutions). Alongside coursework, I serve as a Teaching Assistant for Introduction to Programming, Advanced Programming, and Data Structures.",
-        "My main craft sits where gameplay feel meets clean object-oriented code. I enjoy turning rough concepts into tight, playable 2D builds with small teams — designing state-driven enemies, tactile platforming, and maintainable C# systems that stay readable under tight jam deadlines."
+        "I study Computer Engineering at Shahid Beheshti University (transferred from Ferdowsi University of Mashhad, holding a 19.00/20.00 GPA across both institutions). Alongside my studies, I serve as a Teaching Assistant for Introduction to Programming, Advanced Programming, and Data Structures.",
+        "I have been passionate about game development for the past two years, working with Unity and C#. I enjoy bringing creative ideas to life through game development, learning new technologies, and collaborating with others to create engaging gaming experiences."
       ],
       facts: [
         { label: "University", value: "Shahid Beheshti University" },
