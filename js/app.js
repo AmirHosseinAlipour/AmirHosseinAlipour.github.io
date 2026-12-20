@@ -39,6 +39,7 @@
     clearSkillBtn: document.getElementById("clearSkillBtn"),
     aboutParagraphs: document.getElementById("aboutParagraphs"),
     aboutFacts: document.getElementById("aboutFacts"),
+    profilePhoto: document.getElementById("profilePhoto"),
     teachingList: document.getElementById("teachingList"),
     educationList: document.getElementById("educationList"),
     skillsMatrix: document.getElementById("skillsMatrix"),
@@ -91,9 +92,15 @@
     }
 
     if (project.itchUrl) {
-      out.push(
-        `<a class="btn btn-link-subtle" href="${escapeHtml(project.itchUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${escapeHtml(actions.itch)}</span></a>`
-      );
+      if (project.webglOnItch && !project.webglUrl) {
+        out.push(
+          `<a class="btn btn-webgl" href="${escapeHtml(project.itchUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.play}<span>${escapeHtml(actions.playItch)}</span></a>`
+        );
+      } else {
+        out.push(
+          `<a class="btn btn-link-subtle" href="${escapeHtml(project.itchUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.external}<span>${escapeHtml(actions.itch)}</span></a>`
+        );
+      }
     }
 
     if (project.myketUrl) {
@@ -115,9 +122,15 @@
     }
 
     if (isModal && !project.webglUrl) {
-      out.push(
-        `<p class="webgl-tip" style="width:100%;margin-top:0.25rem;">${escapeHtml(COPY.games.modal.noBuildNote)}</p>`
-      );
+      if (project.webglOnItch && project.itchUrl) {
+        out.push(
+          `<p class="webgl-tip" style="width:100%;margin-top:0.25rem;">${escapeHtml(COPY.games.modal.webglOnItchNote)}</p>`
+        );
+      } else {
+        out.push(
+          `<p class="webgl-tip" style="width:100%;margin-top:0.25rem;">${escapeHtml(COPY.games.modal.noBuildNote)}</p>`
+        );
+      }
     }
 
     return out.join("");
@@ -141,6 +154,10 @@
     els.contactEmail.placeholder = COPY.contact.emailPlaceholder;
     els.contactMessage.placeholder = COPY.contact.messagePlaceholder;
     els.contactCheck.placeholder = COPY.contact.checkPlaceholder;
+
+    if (els.profilePhoto && DATA.profile.photo) {
+      els.profilePhoto.src = DATA.profile.photo;
+    }
 
     if (DATA.contactEndpoint) {
       els.contactNote.hidden = true;
@@ -228,6 +245,11 @@
               <ul class="tool-list">
                 ${project.tools.map((tool) => `<li class="tool-item">${escapeHtml(tool)}</li>`).join("")}
               </ul>
+              ${
+                project.webglOnItch && project.itchUrl
+                  ? `<p class="build-host-note">${escapeHtml(dict.webglOnItchNote)}</p>`
+                  : ""
+              }
               <div class="game-actions">
                 <button type="button" class="btn btn-primary" data-open-project="${escapeHtml(project.id)}">${escapeHtml(dict.openCaseStudy)}</button>
                 ${renderProjectLinks(project, false)}
@@ -686,6 +708,10 @@
       generateCheckQuestion();
       els.contactCheck.value = "";
       return;
+    }
+
+    if (els.profilePhoto && DATA.profile.photo) {
+      els.profilePhoto.src = DATA.profile.photo;
     }
 
     if (DATA.contactEndpoint) {

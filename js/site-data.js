@@ -24,6 +24,7 @@ window.SITE_DATA = {
     phone: "+98 910 548 7937",
     phoneHref: "tel:+989105487937",
     resumePdf: "Resume.pdf",
+    photo: "photo.png",
     github: "https://github.com/AmirHosseinAlipour",
     linkedin: "https://www.linkedin.com/in/amir-hossein-alipour-659340369/",
     // Add your exact itch.io profile URL here when ready (e.g. "https://amirhosseinalipour.itch.io")
@@ -78,11 +79,13 @@ window.SITE_DATA = {
       openCaseStudy: "Open case study",
       actions: {
         playWebgl: "Play in browser",
+        playItch: "Play on itch.io",
         github: "GitHub",
         itch: "itch.io",
         myket: "Myket",
         video: "Demo video"
       },
+      webglOnItchNote: "WebGL build is hosted on itch.io.",
       modal: {
         close: "Close",
         role: "Role and team",
@@ -95,6 +98,7 @@ window.SITE_DATA = {
         exitWebgl: "Back to summary",
         webglTip: "If the game does not respond to keyboard input, click once inside the frame to focus it.",
         highlights: "What I built",
+        webglOnItchNote: "The playable WebGL build for this game is hosted on itch.io.",
         noBuildNote: "Playable WebGL embed is not uploaded yet; source code is available via GitHub."
       }
     },
@@ -198,6 +202,8 @@ window.SITE_DATA = {
       coverImage: "",
       // Optional Unity WebGL build (e.g. "games/hollow-host/index.html")
       webglUrl: "",
+      // True when the playable WebGL build lives on itch.io instead of this repo
+      webglOnItch: true,
       // Verified GitHub link from Resume.pdf
       githubUrl: "https://github.com/erfanjll/Hollow-Host",
       // External links
@@ -229,6 +235,7 @@ window.SITE_DATA = {
       ],
       coverImage: "",
       webglUrl: "",
+      webglOnItch: true,
       githubUrl: "https://github.com/AmirHosseinAlipour/404Entries",
       itchUrl: "https://mohammadfarhadi.itch.io/wellcome-to-sbu",
       myketUrl: "https://myket.ir/app/com.milad.mygame",

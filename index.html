@@ -128,11 +128,29 @@
 
     <section class="section about-section" id="about" aria-labelledby="aboutHeading">
       <div class="container about-layout">
-        <div class="about-narrative">
-          <h2 class="section-title" id="aboutHeading" data-i18n="about.heading">About</h2>
-          <div id="aboutParagraphs"></div>
+        <figure class="about-portrait">
+          <div class="portrait-frame">
+            <img
+              id="profilePhoto"
+              src="photo.png"
+              alt="Portrait of AmirHossein Alipour"
+              width="1024"
+              height="1536"
+              loading="lazy"
+            >
+          </div>
+          <figcaption class="portrait-caption">
+            <span>AmirHossein Alipour</span>
+            <span>Tehran, Iran</span>
+          </figcaption>
+        </figure>
+        <div class="about-content">
+          <div class="about-narrative">
+            <h2 class="section-title" id="aboutHeading" data-i18n="about.heading">About</h2>
+            <div id="aboutParagraphs"></div>
+          </div>
+          <dl class="about-facts" id="aboutFacts"></dl>
         </div>
-        <dl class="about-facts" id="aboutFacts"></dl>
       </div>
     </section>
 
