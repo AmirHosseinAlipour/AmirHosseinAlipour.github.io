@@ -197,7 +197,7 @@ window.SITE_DATA = {
       // Optional image path (e.g. "assets/games/hollow-host/cover.webp")
       coverImage: "",
       // Optional Unity WebGL build (e.g. "games/hollow-host/index.html")
-      webglUrl: "games/hollow-host/index.html",
+      webglUrl: "",
       // Verified GitHub link from Resume.pdf
       githubUrl: "https://github.com/erfanjll/Hollow-Host",
       // External links
